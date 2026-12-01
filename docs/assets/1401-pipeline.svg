@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+  <defs>
+    <linearGradient id="pipeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071326"/>
+      <stop offset="1" stop-color="#102a49"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42c6ff"/>
+      <stop offset="0.55" stop-color="#6e82ff"/>
+      <stop offset="1" stop-color="#a98bff"/>
+    </linearGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#8ccaff" opacity="0.13"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1600" height="880" rx="0" fill="url(#pipeBg)" stroke="none" stroke-width="1"/>
+  <rect x="0" y="0" width="1600" height="880" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+  <circle cx="1420" cy="100" r="220" fill="#4cc9ff" opacity="0.08"/>
+  <text x="78" y="86" fill="#ffffff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="46" font-weight="800" text-anchor="start" opacity="1" letter-spacing="0">1401 图形与显示链路</text>
+  <text x="80" y="132" fill="#a8c1da" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="22" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">EFI 只负责引导与参数；NVIDIA 图形栈安装在 macOS 系统卷</text>
+  <g filter="url(#glow)">
+    <path d="M116 250H488" stroke="url(#line)" stroke-width="5"/>
+    <path d="M550 250H922" stroke="url(#line)" stroke-width="5"/>
+    <path d="M984 250H1356" stroke="url(#line)" stroke-width="5"/>
+  </g>
+  <path d="M488 250l-12-8v16zM922 250l-12-8v16zM1356 250l-12-8v16z" fill="#8d9cff"/>
+
+  <rect x="78" y="184" width="300" height="132" rx="24" fill="#10223d" stroke="#24608c" stroke-width="1"/>
+  <text x="228" y="232" fill="#ffffff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="23" font-weight="800" text-anchor="middle" opacity="1" letter-spacing="0">Metal / WindowServer</text>
+  <text x="228" y="268" fill="#9eb5ce" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="400" text-anchor="middle" opacity="1" letter-spacing="0">应用、桌面合成、Core ML</text>
+
+  <rect x="518" y="174" width="388" height="152" rx="24" fill="#10223d" stroke="#24608c" stroke-width="1"/>
+  <text x="712" y="222" fill="#ffffff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="25" font-weight="800" text-anchor="middle" opacity="1" letter-spacing="0">NVMTLDriver.bundle</text>
+  <text x="712" y="262" fill="#9eb5ce" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="19" font-weight="400" text-anchor="middle" opacity="1" letter-spacing="0">Apple Metal AIR → SPIR-V</text>
+  <text x="712" y="294" fill="#80d5ff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="19" font-weight="700" text-anchor="middle" opacity="1" letter-spacing="0">NVK + NAK</text>
+
+  <rect x="976" y="184" width="300" height="132" rx="24" fill="#10223d" stroke="#24608c" stroke-width="1"/>
+  <text x="1126" y="232" fill="#ffffff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="25" font-weight="800" text-anchor="middle" opacity="1" letter-spacing="0">NVRM.kext</text>
+  <text x="1126" y="268" fill="#9eb5ce" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="400" text-anchor="middle" opacity="1" letter-spacing="0">NVIDIA 开放内核模块</text>
+
+  <rect x="1358" y="176" width="190" height="148" rx="28" fill="#25b8f7" stroke="#7feaff" stroke-width="1"/>
+  <text x="1453" y="232" fill="#041a2c" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="24" font-weight="800" text-anchor="middle" opacity="1" letter-spacing="0">RTX 5060</text>
+  <text x="1453" y="266" fill="#0b3f60" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="20" font-weight="400" text-anchor="middle" opacity="1" letter-spacing="0">8 GB</text>
+  <text x="1453" y="294" fill="#0b3f60" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="16" font-weight="400" text-anchor="middle" opacity="1" letter-spacing="0">Laptop GPU</text>
+
+  <g transform="translate(78,420)">
+    <rect x="0" y="0" width="700" height="338" rx="28" fill="#0b1b31" stroke="#233e5d" stroke-width="1"/>
+    <text x="34" y="52" fill="#ffffff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="26" font-weight="800" text-anchor="start" opacity="1" letter-spacing="0">显示与合成</text>
+    <rect x="34" y="84" width="632" height="72" rx="18" fill="#112a45" stroke="none" stroke-width="1"/>
+    <text x="62" y="127" fill="#ffffff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="22" font-weight="800" text-anchor="start" opacity="1" letter-spacing="0">NVRMFB.kext</text>
+    <text x="268" y="127" fill="#a9bdd2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">framebuffer · EDID · vblank · 4 heads</text>
+    <rect x="34" y="176" width="632" height="72" rx="18" fill="#112a45" stroke="none" stroke-width="1"/>
+    <text x="62" y="219" fill="#ffffff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="22" font-weight="800" text-anchor="start" opacity="1" letter-spacing="0">NVAccel.kext</text>
+    <text x="268" y="219" fill="#a9bdd2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">IOSurface · WindowServer 合成</text>
+    <rect x="34" y="268" width="632" height="42" rx="14" fill="#173d59" stroke="none" stroke-width="1"/>
+    <text x="350" y="295" fill="#8fe4ff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="19" font-weight="700" text-anchor="middle" opacity="1" letter-spacing="0">2560 × 1600 / 180 Hz / HiDPI</text>
+  </g>
+
+  <g transform="translate(822,420)">
+    <rect x="0" y="0" width="700" height="338" rx="28" fill="#0b1b31" stroke="#233e5d" stroke-width="1"/>
+    <text x="34" y="52" fill="#ffffff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="26" font-weight="800" text-anchor="start" opacity="1" letter-spacing="0">OpenCore EFI 实际提供</text>
+    <rect x="34" y="84" width="632" height="52" rx="16" fill="#112a45" stroke="none" stroke-width="1"/>
+    <text x="60" y="118" fill="#90e7ff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="20" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">nvfb=1  ·  nvaccel=1  ·  nvfbheads=4</text>
+    <rect x="34" y="150" width="632" height="52" rx="16" fill="#112a45" stroke="none" stroke-width="1"/>
+    <text x="60" y="184" fill="#90e7ff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="20" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">csr-active-config = 0x0A43</text>
+    <rect x="34" y="216" width="632" height="52" rx="16" fill="#112a45" stroke="none" stroke-width="1"/>
+    <text x="60" y="250" fill="#90e7ff" font-family="'Cascadia Code','SFMono-Regular','Consolas','Liberation Mono',monospace" font-size="18" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">IONDRVSupport = Exclude  ·  SecureBootModel = Disabled</text>
+    <text x="34" y="312" fill="#ffd68a" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="700" text-anchor="start" opacity="1" letter-spacing="0">不注入 NVRM；不把系统侧驱动塞进 EFI/OC/Kexts</text>
+  </g>
+
+  <text x="78" y="818" fill="#8aa5bf" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="18" font-weight="400" text-anchor="start" opacity="1" letter-spacing="0">依据：当前仓库 config.plist 与 NullMoth 的 macOS 驱动公开架构说明。</text>
+  <text x="1525" y="818" fill="#ffd68a" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif" font-size="17" font-weight="400" text-anchor="end" opacity="1" letter-spacing="0">社区 EFI 适配，不代表机械革命官方支持</text>
+</svg>

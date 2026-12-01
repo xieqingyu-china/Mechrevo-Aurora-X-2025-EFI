@@ -89,7 +89,7 @@
 				<key>BaseSkip</key>
 				<integer>0</integer>
 				<key>Comment</key>
-				<string>GPI0 _STA to XSTA Rename</string>
+				<string>GPI0 _STA 重命名为 XSTA</string>
 				<key>Count</key>
 				<integer>0</integer>
 				<key>Enabled</key>
@@ -127,7 +127,7 @@
 				<key>BaseSkip</key>
 				<integer>0</integer>
 				<key>Comment</key>
-				<string>_OSI to XOSI rename - requires SSDT-XOSI.aml</string>
+				<string>_OSI 重命名为 XOSI，需要 SSDT-XOSI.aml</string>
 				<key>Count</key>
 				<integer>0</integer>
 				<key>Enabled</key>
@@ -186,7 +186,7 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>Comment</key>
-				<string>macOS to hacOS</string>
+				<string>将 macOS 重命名为 hacOS</string>
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
@@ -829,7 +829,7 @@
 				<key>BundlePath</key>
 				<string>AirportItlwm_Sequoia.kext</string>
 				<key>Comment</key>
-				<string>AX201 native Sequoia 15.2+; laobamac alpha bbe368e; no root patches</string>
+				<string>AX201 原生 Sequoia 15.2+；laobamac Alpha bbe368e；无需根补丁</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -847,7 +847,7 @@
 				<key>BundlePath</key>
 				<string>VoodooHDA_BL.kext</string>
 				<key>Comment</key>
-				<string>VoodooHDA 3.7.0 alpha b320ac9; Intel 7A50 only; first audio test</string>
+				<string>VoodooHDA 3.7.0 Alpha b320ac9；仅适用 Intel 7A50；首次音频测试</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -866,7 +866,7 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>Comment</key>
-				<string>boot framebuffer IONDRVFramebuffer steals index 0 from NVRMFB</string>
+				<string>固件帧缓冲 IONDRVFramebuffer 会抢占 NVRMFB 的显示索引 0</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Identifier</key>
@@ -906,7 +906,7 @@
 				<key>Base</key>
 				<string>_cpu_thread_alloc</string>
 				<key>Comment</key>
-				<string>force HT enabled for Sequoia or later</string>
+				<string>为 Sequoia 或更高版本强制启用超线程</string>
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
@@ -942,7 +942,7 @@
 				<key>Base</key>
 				<string>_cpu_thread_alloc</string>
 				<key>Comment</key>
-				<string>force HT enabled for Mojave to Sonoma</string>
+				<string>为 Mojave 至 Sonoma 强制启用超线程</string>
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
@@ -978,7 +978,7 @@
 				<key>Base</key>
 				<string>_cpu_thread_alloc</string>
 				<key>Comment</key>
-				<string>force HT enabled for High Sierra or earlier (untested)</string>
+				<string>为 High Sierra 或更早版本强制启用超线程（未测试）</string>
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
@@ -1174,7 +1174,7 @@
 				<key>Auxiliary</key>
 				<false/>
 				<key>Comment</key>
-				<string>NullMoth: remove the NVIDIA driver at the next start</string>
+				<string>NullMoth：下一次启动时移除 NVIDIA 驱动</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Flavour</key>
@@ -1196,7 +1196,7 @@
 				<key>Auxiliary</key>
 				<false/>
 				<key>Comment</key>
-				<string>NullMoth: start macOS once without the NVIDIA driver</string>
+				<string>NullMoth：仅本次启动 macOS 时不加载 NVIDIA 驱动</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Flavour</key>
@@ -1479,7 +1479,7 @@
 				<key>Arguments</key>
 				<string></string>
 				<key>Comment</key>
-				<string>Xie Qingyu Studio OpenCanopy theme</string>
+				<string>谢清宇工作室 OpenCanopy 主题</string>
 				<key>Enabled</key>
 				<true/>
 				<key>HideVerbose</key>

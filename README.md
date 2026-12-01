@@ -1,126 +1,192 @@
-# 机械革命 极光 X 2025 OpenCore EFI
+<p align="center">
+  <img src="./docs/assets/mechrevo-studio-collaboration.png" alt="谢清宇工作室与机械革命合作视觉：机械革命极光 X 2025 OpenCore EFI" width="100%">
+</p>
 
-适用于 **机械革命 极光 X 2025 / Mechrevo Aurora X 2025** 的 OpenCore EFI
-配置。当前配置由谢清宇工作室在本机导出、脱敏并整理。
+<h1 align="center">机械革命 极光 X 2025 · OpenCore EFI</h1>
 
-> 当前状态：系统可以正常启动，键盘、显示、网络、蓝牙、音频、电池和 USB
-> 可用；**内置触控板仍无法驱动**。这不是一份通用黑苹果 EFI，请仅在相同或
-> 高度接近的硬件上测试。
+<p align="center">
+  谢清宇工作室 × MECHREVO<br>
+  面向 <strong>Mechrevo Aurora X 2025</strong> 的 macOS Sequoia 社区适配配置
+</p>
 
-## 验证信息
+<p align="center">
+  <img alt="macOS 15.8.1" src="https://img.shields.io/badge/macOS-15.8.1-111827?style=for-the-badge&logo=apple&logoColor=white">
+  <img alt="OpenCore" src="https://img.shields.io/badge/OpenCore-1.0.8-3b82f6?style=for-the-badge">
+  <img alt="1401 Ready" src="https://img.shields.io/badge/1401-驱动可用-10b981?style=for-the-badge">
+  <img alt="2560 x 1600" src="https://img.shields.io/badge/2560%C3%971600-180%20Hz-06b6d4?style=for-the-badge">
+  <img alt="GPL 3.0" src="https://img.shields.io/badge/License-GPL--3.0-f59e0b?style=for-the-badge">
+</p>
 
-| 项目 | 信息 |
+> [!WARNING]
+> 这不是通用黑苹果 EFI。当前配置只针对 **机械革命极光 X 2025** 或硬件组合高度接近的机器。
+> 系统可启动，键盘、显示、NVIDIA 图形栈、网络、蓝牙、音频、电池、USB 和摄像头可用；
+> **内置 I2C 触控板仍未驱动**。覆盖现有 EFI 前必须完整备份。
+
+---
+
+## 项目速览
+
+| 项目 | 当前状态 |
 | --- | --- |
-| 机型 | 机械革命 极光 X 2025 |
+| 适配机型 | 机械革命 极光 X 2025 / Mechrevo Aurora X 2025 |
+| 图形方案 | NullMoth NVIDIA 系统侧驱动 + 1401 引导配置 |
+| 核心显示 | 2560 × 1600，180 Hz，HiDPI |
+| 当前系统 | macOS Sequoia 15.8.1 / 24H32 |
+| 引导环境 | OpenCore `DBG-109-2026-10-17`，`config.plist` 已通过 `ocvalidate` |
+| 公开范围 | 已脱敏 EFI、配置、主题、组件说明和公开校验文件 |
+| 已知缺口 | I2C 触控板只识别控制器与 `TPAD` 节点，没有生成可用 HID 设备 |
+| 验证日期 | 2026-10-20 |
+
+这是一个面向真实硬件调试的社区适配项目。合作视觉用于说明项目来源与适配对象，
+**不代表机械革命官方提供或认可黑苹果支持**。
+
+## 硬件配置
+
+| 部件 | 本机配置 |
+| --- | --- |
 | CPU | Intel Core i7-13700HX，16 核 24 线程 |
 | 独立显卡 | NVIDIA GeForce RTX 5060 Laptop GPU，8 GB |
 | 内存 | 16 GB |
-| 内置屏幕 | 2560 x 1600，180 Hz |
+| 内置屏幕 | 2560 × 1600，180 Hz |
 | 硬盘 | KINGSTON OM8TAP41024K1-A00，1 TB NVMe |
 | 无线网卡 | Intel Wi-Fi 6 AX201 |
 | 有线网卡 | Realtek RTL8125B 2.5 GbE |
-| 声卡 | Conexant，通过 VoodooHDA 驱动 |
-| macOS | 15.8.1 / 24H32 |
-| OpenCore | `DBG-109-2026-10-17` |
-| SIP | 已关闭 |
-| 验证日期 | 2026-10-20 |
+| 声卡 | Conexant，使用 `VoodooHDA_BL.kext` |
+| SMBIOS 机型 | `MacBookPro16,2` |
+| Boot-Args 核心项 | `nvfb=1`、`nvaccel=1`、`nvfbheads=4`、`gfxrst=4`、`nvrmacpibl=1` |
 
-`config.plist` 已通过 OpenCore 1.0.8 的 `ocvalidate` 检查。
+## 1401 在本项目中的实际效果
 
-## 功能状态
+当前 EFI 的关键作用不是把 NVIDIA 驱动“塞进 EFI”，而是为 macOS 系统卷中的
+NullMoth 图形栈提供正确的 OpenCore 环境：开启帧缓冲和加速器、启用 4 个显示头，
+关闭 Secure Boot 校验，并把 `IONDRVSupport` 排除，避免固件帧缓冲抢占
+`NVRMFB` 的显示索引。
 
-### 已验证可用
+仓库现有信息能够确认以下结果：
 
-| 功能 | 说明 |
-| --- | --- |
-| 启动 | OpenCore 可正常进入 macOS |
-| 内置显示 | 2560 x 1600，180 Hz；当前使用 HiDPI 缩放 |
-| 显卡 | 当前系统已安装 NullMoth NVIDIA 内核扩展并工作 |
-| Wi-Fi | Intel AX201，使用 `AirportItlwm_Sequoia.kext` 2.4.0 |
-| 蓝牙 | Intel 蓝牙，使用 `IntelBluetoothFirmware.kext` 2.5.0 |
-| 有线网络 | Realtek RTL8125B，使用 `RTL812xLucy.kext` 1.1.100 |
-| 音频 | Conexant 扬声器与麦克风，使用 `VoodooHDA_BL.kext` 3.7.0 |
-| 键盘 | PS/2 键盘正常 |
-| 电池 | `SMCBatteryManager.kext` 可读取电池状态 |
-| USB | USBToolBox 注入配置可用 |
-| 摄像头 | 内置 UVC 摄像头可识别 |
+- OpenCore 可以正常引导 macOS；
+- 内置屏幕以 2560 × 1600、180 Hz、HiDPI 工作；
+- NullMoth NVIDIA 系统侧内核扩展可加载，Metal 图形路径可用；
+- Wi-Fi、蓝牙、2.5 GbE 有线网络、扬声器、麦克风、键盘、电池、USB 和摄像头可用；
+- 两套 `NullMothSafe.efi` 恢复入口已启用，可仅跳过一次或在下一次启动移除驱动；
+- 触控板仍未完成，不能把“控制器被识别”描述为“触控板可用”。
 
-### 已知问题
+<p align="center">
+  <img src="./docs/assets/1401-performance-signals.svg" alt="1401 驱动性能与能力图谱" width="100%">
+</p>
 
-内置 I2C 触控板无法驱动。当前 `VoodooI2C.kext` 和
-`VoodooI2CHID.kext` 已启用，启动参数也包含 `-vi2c-force-polling`，但系统
-中只检测到 I2C 控制器和 `TPAD` 设备节点，没有生成可用的触控板 HID 设备。
+### 性能图谱的证据边界
 
-本机观察到的设备信息：
+当前仓库没有附带 FPS、游戏帧率、拷帧耗时或本机 GPU 跑分的原始日志。
+因此本 README 不编造本机性能数字，而是把内容拆成两类：
 
-```text
-PCI 路径:    PciRoot(0x0)/Pci(0x15,0x0)
-PCI 兼容 ID: pci1d05,5002 / pci8086,7a4c
-ACPI 路径:   _SB.PC00.I2C0.TPAD
-GPIO 控制器: GPI0 / INTC1085
-```
+1. **本机可核验状态**：由当前 `config.plist`、硬件清单和既有验证记录直接确认；
+2. **上游公开改进**：仅引用 NullMoth 变更记录中明确写出的量化变化，并显著标注
+   “版本说明，非本机跑分”。
 
-欢迎针对该触控板提交 DSDT、`ioreg` 和内核日志，但不要提交机器序列号、
-MLB、硬件 UUID、Wi-Fi MAC 或 Windows 激活信息。
+| 公开量化项 | 变化 | 来源口径 |
+| --- | ---: | --- |
+| Core Animation 着色器变体翻译 | 1.60 秒 → 0.48 秒 | NullMoth 2.9 变更记录 |
+| VFX 计算内核编译 | 249 / 312 → 312 / 312 | NullMoth 3.1 变更记录 |
+| 桌面窗口复制 | 最高 35× | NullMoth 2.9 变更记录 |
+| 高刷新率 HiDPI | 保留 180 Hz 模式 | NullMoth 2.9 变更记录与本机验证 |
 
-## 重要限制
+> 这三组上游数字用于说明 1401 图形栈的优化方向，不是在这台极光 X 2025 上重新跑出的
+> 同条件基准。后续补充本机数据时，应同时记录驱动版本、macOS 构建号、分辨率、
+> 缩放模式、电源模式和测试程序，才能做可复现比较。
 
-### 显卡补丁不在 EFI 中
+## 本机功能覆盖
 
-当前显卡加速依赖安装在 macOS 系统卷侧 `/Library/Extensions` 下的 NullMoth
-NVIDIA 扩展：
+<p align="center">
+  <img src="./docs/assets/efi-status-matrix.svg" alt="极光 X 2025 macOS 功能覆盖矩阵" width="100%">
+</p>
 
-```text
-NVRM.kext
-NVRMAGDC.kext
-NVRMFB.kext
-NVAccel.kext
-```
+| 模块 | 状态 | 实现 / 说明 |
+| --- | :---: | --- |
+| 启动 | 可用 | OpenCore 正常进入 macOS |
+| 内置显示 | 可用 | 2560 × 1600，180 Hz，HiDPI |
+| NVIDIA 图形 | 可用 | NullMoth 系统侧帧缓冲与加速器 |
+| Wi-Fi | 可用 | `AirportItlwm_Sequoia.kext` 2.4.0 |
+| 蓝牙 | 可用 | `IntelBluetoothFirmware.kext` 2.5.0 + `BlueToolFixup.kext` |
+| 有线网络 | 可用 | `RTL812xLucy.kext` 1.1.100 |
+| 音频 | 可用 | `VoodooHDA_BL.kext` 3.7.0 |
+| 键盘 | 可用 | `VoodooPS2Controller.kext` 2.3.8 |
+| 电池 | 可用 | `SMCBatteryManager.kext` |
+| USB | 可用 | `USBToolBox.kext` + `UTBDefault.kext` |
+| 摄像头 | 可用 | 内置 UVC 摄像头可识别 |
+| 启动界面 | 已配置 | OpenCanopy 工作室主题 |
+| 内置触控板 | 未完成 | 识别到 `PciRoot(0x0)/Pci(0x15,0x0)`，ACPI 节点为 `_SB.PC00.I2C0.TPAD`，`GPI0 / INTC1085` 存在，但未生成可用 HID 设备 |
 
-这些内核扩展不属于 EFI，也没有包含在本仓库中。仅复制本 EFI 到一台全新安装的
-系统，不能自动获得相同的 NVIDIA 显卡加速。请先按照 NullMoth 上游说明完成系统
-侧补丁，再测试本 EFI。
+## 1401 图形链路
 
-### SMBIOS 已脱敏
+<p align="center">
+  <img src="./docs/assets/1401-pipeline.svg" alt="1401 Metal、NVK、NVRM 与显示链路" width="100%">
+</p>
 
-公开版 `config.plist` 中的以下字段已清空：
-
-```text
-PlatformInfo > Generic > SystemSerialNumber
-PlatformInfo > Generic > MLB
-PlatformInfo > Generic > SystemUUID
-PlatformInfo > Generic > ROM
-```
-
-使用前必须使用 GenSMBIOS 或你自己的有效 SMBIOS 数据填写这些字段。机型仍为
-`MacBookPro16,2`，`ProcessorType` 为 `3841`。不要直接使用其他人的整套
-SMBIOS 数据，也不要把自己的序列号再次提交到公开仓库。
-
-### 安全设置
-
-本配置使用：
+当前链路可以概括为：
 
 ```text
-SecureBootModel = Disabled
-csr-active-config = 0x0C
-boot-args = -v debug=0x100 keepsyms=1 -vi2c-force-polling ctrsmt=full
-            nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi=0x80
-            -amfipassbeta ipc_control_port_options=0 gfxrst=4
-            nvrmacpibl=1
+Metal / WindowServer / Core ML
+              │
+              ▼
+     NVMTLDriver.bundle
+       Apple AIR → SPIR-V
+              │
+              ▼
+         NVK + NAK
+              │
+              ▼
+          NVRM.kext
+              │
+              ▼
+    NVIDIA RTX 5060 Laptop GPU
 ```
 
-这适合当前黑苹果环境和调试阶段，不适合对安全启动有要求的生产系统。
+显示路径由 `NVRMFB.kext`、`NVAccel.kext` 和 `NVRMAGDC.kext` 配合完成。
+这些组件安装在 macOS 系统卷，**不属于 EFI**。
+
+## OpenCore 配置核对
+
+当前 `config.plist` 中与本项目直接相关的值如下：
+
+| 配置项 | 当前值 | 作用 |
+| --- | --- | --- |
+| `nvfb` | `1` | 启用 NVIDIA 帧缓冲 |
+| `nvaccel` | `1` | 启用 WindowServer 加速器 |
+| `nvfbheads` | `4` | 启用 4 个显示头 |
+| `csr-active-config` | `0x0A43` | 允许当前环境加载未签名系统侧组件 |
+| `SecureBootModel` | `Disabled` | 避免 Apple Secure Boot 拒绝未签名内核扩展 |
+| `Kernel > Block` | `com.apple.iokit.IONDRVSupport` | 排除固件帧缓冲对 `NVRMFB` 的抢占 |
+| `ResizeGpuBars` | `-1` | 保留固件 BAR 布局 |
+| `ResizeAppleGpuBars` | `0` | 使用安装器安全的小 BAR 设置 |
+| NVIDIA kext 注入 | 无 | 驱动由 macOS 系统卷加载，不从 EFI 重复注入 |
+
+完整引导参数：
+
+```text
+-v debug=0x100 keepsyms=1 -vi2c-force-polling ctrsmt=full
+nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi=0x80
+-amfipassbeta ipc_control_port_options=0 gfxrst=4 nvrmacpibl=1
+```
+
+这些设置适合当前黑苹果调试环境，不适合要求 Secure Boot 或生产级安全基线的主机。
+不同机型、不同 BIOS 和不同 1401 驱动版本不应直接套用全部参数。
 
 ## 安装
 
-### 1. 备份现有 EFI
+### 1. 完整备份
 
-先完整备份当前可启动的 EFI。不要把本目录直接覆盖到唯一一份 EFI 上。
+先备份当前可启动 EFI、macOS 数据和恢复分区。不要把本目录直接覆盖到唯一一份可用
+EFI 上。
 
-### 2. 准备 EFI 分区
+### 2. 校验公开包
 
-准备一个 FAT32 分区或 U 盘 EFI 分区，建议容量不少于 200 MB。将本仓库中的
-`EFI` 目录放到分区根目录，最终结构应为：
+下载后先核对 `SHA256SUMS.txt`。任何文件校验失败都应停止安装。
+
+### 3. 准备 EFI 分区
+
+准备 FAT32 分区或容量不少于 200 MB 的 U 盘 EFI 分区，将仓库中的 `EFI` 目录放到
+分区根目录：
 
 ```text
 EFI/
@@ -136,45 +202,70 @@ EFI/
     └── config.plist
 ```
 
-### 3. 生成 SMBIOS
+### 4. 生成自己的 SMBIOS
 
-使用 GenSMBIOS 选择 `MacBookPro16,2`，生成并填写：
+公开版的以下字段已清空：
 
-- `SystemSerialNumber`
-- `MLB`
-- `SystemUUID`
-- `ROM`，填写 6 字节本机网卡 MAC，不加冒号
+```text
+PlatformInfo > Generic > SystemSerialNumber
+PlatformInfo > Generic > MLB
+PlatformInfo > Generic > SystemUUID
+PlatformInfo > Generic > ROM
+```
 
-填写后再次保存为 plist，并运行 OpenCore 对应版本的 `ocvalidate`。
+当前配置使用 `MacBookPro16,2`。使用 GenSMBIOS 生成自己设备的数据并填写 `ROM`
+（6 字节本机网卡 MAC，不加冒号），保存后再次运行对应版本的 `ocvalidate`。
 
-### 4. 从 U 盘测试
+> 1401 上游公开示例常使用 `iMacPro1,1`。本仓库保留 `MacBookPro16,2`，
+> 是因为这份 EFI 是按当前机器的既有验证结果整理；全新重建时应以所安装
+> 1401 版本的当前说明为准。
 
-先在 BIOS 中选择 U 盘启动，确认能够进入 OpenCore 和 macOS。不要一开始就覆盖
-内置硬盘 EFI。
+### 5. 从 U 盘测试
 
-### 5. 安装系统侧补丁
+先在 BIOS 中选择 U 盘启动，确认 OpenCore 和 macOS 都可进入。不要一开始覆盖
+内置硬盘 EFI。首次加载 1401 图形栈时，`PCI configuration end` 可能停留约一分钟，
+给 GPU 完成初始化。
 
-如果是全新安装，先完成 macOS 安装，再按照 NullMoth 的说明安装 NVIDIA 系统
-侧扩展。EFI 本身不包含这部分补丁。
+### 6. 安装系统侧 NVIDIA 组件
 
-### 6. 迁移到内置硬盘
+全新安装时，先完成 macOS 安装，再通过当前版本的 1401 应用安装系统侧驱动。
+本仓库只提供 EFI 和配置，不包含：
 
-U 盘启动、触控板以外的功能确认正常后，再把 EFI 复制到内置硬盘 EFI 分区，并在
-BIOS 中把对应启动项设为第一启动项。
+```text
+NVRM.kext
+NVRMAGDC.kext
+NVRMFB.kext
+NVAccel.kext
+```
+
+仅复制本 EFI 不会自动得到相同的 NVIDIA 加速效果。
+
+### 7. 迁移到内置硬盘
+
+U 盘启动后，确认触控板以外的功能正常，再将 EFI 迁移到内置硬盘，并设置正确的
+BIOS 启动项。保留可启动 U 盘，直到内置硬盘配置稳定。
+
+## 恢复入口
+
+当前 OpenCore 工具菜单包含两项：
+
+| 入口 | 行为 |
+| --- | --- |
+| `1401: Start once without NVIDIA driver` | 仅本次跳过 NVIDIA 驱动 |
+| `1401: Remove NVIDIA driver` | 下一次启动移除驱动并恢复安装前的相关设置 |
+
+如果驱动更新后出现黑屏、启动循环或显卡初始化失败，优先使用恢复入口进入系统，
+再检查 OpenCore 配置和当前驱动版本的公开说明。
 
 ## 目录内容
 
 ### ACPI
 
 ```text
-SSDT-EC.aml
-SSDT-GPI0.aml
-SSDT-MCHC.aml
-SSDT-PLUG-ALT.aml
-SSDT-RTCAWAC.aml
-SSDT-SBUS.aml
-SSDT-USB-Reset.aml
-SSDT-USBX.aml
+SSDT-EC.aml              SSDT-GPI0.aml
+SSDT-MCHC.aml            SSDT-PLUG-ALT.aml
+SSDT-RTCAWAC.aml         SSDT-SBUS.aml
+SSDT-USB-Reset.aml       SSDT-USBX.aml
 SSDT-XOSI.aml
 ```
 
@@ -182,12 +273,12 @@ SSDT-XOSI.aml
 
 ```text
 HfsPlus.efi
-OpenCanopy.efi
 OpenRuntime.efi
 ResetNvramEntry.efi
+OpenCanopy.efi
 ```
 
-### 内核扩展
+### EFI 内核扩展
 
 | Kext | 版本 |
 | --- | ---: |
@@ -222,39 +313,62 @@ ResetNvramEntry.efi
 NullMothSafe.efi
 ```
 
-该工具用于移除或临时跳过 NVIDIA 驱动，属于当前机器调试流程的一部分。使用前请
-确认其来源和版本。
+## 触控板问题
 
-## 隐私与发布范围
+当前已启用 `VoodooI2C.kext`、`VoodooI2CHID.kext` 和
+`-vi2c-force-polling`，但系统只检测到 I2C 控制器与 `TPAD` 节点，没有生成可用
+触控板 HID 设备。
+
+```text
+PCI 路径:     PciRoot(0x0)/Pci(0x15,0x0)
+PCI 兼容 ID:  pci1d05,5002 / pci8086,7a4c
+ACPI 路径:    _SB.PC00.I2C0.TPAD
+GPIO 控制器:  GPI0 / INTC1085
+```
+
+欢迎提交脱敏后的 DSDT、`ioreg` 和相关内核日志，不要提交机器序列号、MLB、
+硬件 UUID、Wi-Fi MAC 或 Windows 激活信息。
+
+## 隐私与公开范围
 
 公开包不包含：
 
 - `EFI/Microsoft` 下的 Windows 引导文件；
-- EFI 根目录下的 OpenCore 启动日志；
-- `config.plist.xieqingyu-*` 和 `CONFI~29.NU0` 配置备份；
-- macOS Spotlight、Trash、fseventsd 等卷元数据；
+- OpenCore 启动日志；
+- `config.plist.xieqingyu-*`、`CONFI~29.NU0` 等备份；
+- Spotlight、Trash、fseventsd 等卷元数据；
 - 原始 `SystemSerialNumber`、`MLB`、`SystemUUID`、`ROM`；
 - 本机 Wi-Fi 和蓝牙 MAC 地址。
 
-下载压缩包后，请先核对 `SHA256SUMS.txt`，再填写自己的 SMBIOS。
+## 数据来源与可复现性
 
-## 第三方组件
+本 README 的配置和状态取自仓库内的 `README.md`、`EFI/OC/config.plist` 与
+现有组件清单。1401 图形链路和公开量化项同时参考了：
 
-本仓库原创的文档、配置整理和适配内容使用
-[GNU General Public License v3.0](LICENSE) 授权。
+- [NullMoth NVIDIA 驱动说明](https://github.com/nullmoth/nvidia-macos-driver)
+- [NullMoth 变更记录](https://github.com/nullmoth/nvidia-macos-driver/blob/main/CHANGELOG.md)
+- [NullMoth 工作原理](https://github.com/nullmoth/nvidia-macos-driver/blob/main/docs/HOW-IT-WORKS.md)
+- [1401 安装项目](https://github.com/nullmoth/1401)
 
-OpenCore、内核扩展、驱动和工具是第三方组件，分别遵循各自上游项目的许可证；
-GPLv3 不会替代或修改这些上游许可证。组件来源与许可证入口见
+当前仓库没有记录 1401 应用或驱动包的精确版本号。复现实验前，请同时记录
+1401 版本、macOS 构建号、OpenCore 版本和完整 `config.plist` 校验值。
+
+## 许可证与第三方组件
+
+仓库原创的文档、配置整理和机型适配内容采用
+[GNU General Public License v3.0](LICENSE)。
+
+OpenCore、内核扩展、驱动和工具分别遵循各自上游项目的许可证。GPLv3 不替代或
+修改第三方许可证，完整来源入口见
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## 致谢
+## 项目署名
 
-感谢 OpenCorePkg、Acidanthera、OpenIntelWireless、VoodooI2C、Mieze、
-USBToolBox 以及相关内核扩展的维护者。该 EFI 的机型适配、主题和导出整理由
-谢清宇工作室完成。
+机型适配、配置整理、实测记录、文档和视觉资产由 **谢清宇工作室** 制作。
+项目成果由谢清宇与 AI 助手持续讨论、逐轮实测和反复修订形成。
 
 ## 免责声明
 
-黑苹果配置存在损坏引导、无法启动、数据丢失和系统不稳定的风险。请先备份数据
-和现有 EFI，并在可恢复的环境中进行测试。因使用本配置造成的任何损失，作者不
-承担责任。
+黑苹果配置存在损坏引导、无法启动、数据丢失、系统不稳定和硬件兼容性风险。
+请先备份数据和现有 EFI，并在可恢复环境中测试。作者不保证本配置适用于其他机器，
+也不对使用本配置造成的直接或间接损失承担责任。
